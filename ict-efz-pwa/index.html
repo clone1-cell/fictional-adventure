@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ICT Trainer – EFZ Grundlagen (CH)</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b5cff">
+<style>
+  :root{
+    --bg:#ffffff; --fg:#111; --muted:#60666f; --primary:#0b5cff; --card:#f6f7fb; --ok:#1e9e4a; --warn:#e65a2b;
+    --radius:14px; --shadow:0 6px 20px rgba(0,0,0,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b0d12; --fg:#eef2f8; --muted:#a7b0bd; --primary:#4d86ff; --card:#141924; }
+  }
+  [data-theme="dark"]{ --bg:#0b0d12; --fg:#eef2f8; --muted:#a7b0bd; --primary:#4d86ff; --card:#141924; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  html,body{ height:100%; margin:0; }
+  body{
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+    background:var(--bg); color:var(--fg);
+  }
+  header{
+    position:sticky; top:0; z-index:10; backdrop-filter:saturate(150%) blur(8px);
+    background:color-mix(in lab, var(--bg) 82%, transparent);
+    border-bottom:1px solid color-mix(in lab, var(--fg) 8%, transparent);
+    padding:12px 16px 10px calc(env(safe-area-inset-left) + 16px);
+  }
+  header h1{ font-size:18px; margin:0; }
+  header .sub{ color:var(--muted); font-size:13px; }
+  main{ padding:16px; padding-bottom:100px; }
+  .hide{ display:none !important; }
+
+  .grid{ display:grid; gap:12px; }
+  .card{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:14px; border:1px solid color-mix(in lab, var(--fg) 8%, transparent);
+  }
+  .row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .btn{
+    appearance:none; border:0; border-radius:12px; padding:12px 14px; font-weight:600; cursor:pointer;
+    background:var(--primary); color:white; box-shadow:var(--shadow);
+  }
+  .btn.ghost{ background:transparent; color:var(--primary); border:1.5px solid var(--primary); }
+  .btn.ok{ background:var(--ok); }
+  .btn.warn{ background:var(--warn); }
+  .btn.block{ width:100%; text-align:center; }
+  .tag{ font-size:12px; padding:6px 8px; background:color-mix(in lab, var(--primary) 10%, transparent); border-radius:999px; color:var(--primary); }
+  .muted{ color:var(--muted); }
+  .title{ font-weight:700; font-size:16px; margin:0 0 6px; }
+
+  details.module{ border-radius:var(--radius); overflow:hidden; background:var(--card); border:1px solid color-mix(in lab, var(--fg) 8%, transparent); }
+  details.module summary{
+    list-style:none; cursor:pointer; padding:14px; font-weight:700; display:flex; align-items:center; gap:10px;
+  }
+  details.module summary::-webkit-details-marker{ display:none; }
+  details.module .content{ padding:0 14px 14px; }
+  ul { padding-left:18px; margin:10px 0; }
+  .note{ background:color-mix(in lab, #ffdd57 25%, transparent); border-left:4px solid #ffdd57; padding:10px 12px; border-radius:8px; }
+  .flex-between{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+
+  .flash{ perspective:1100px; min-height:180px; }
+  .flash .card{ transition: transform .5s; transform-style:preserve-3d; position:relative; min-height:160px; cursor:pointer; }
+  .flash .face{ position:absolute; inset:0; padding:16px; backface-visibility:hidden; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .flash .back{ transform: rotateY(180deg); }
+  .flash.flipped .card{ transform: rotateY(180deg); }
+  .kpi{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .kpi .card{ text-align:center; }
+
+  .bottom-nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    background:var(--bg); border-top:1px solid color-mix(in lab, var(--fg) 10%, transparent);
+    padding:8px calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 12px);
+  }
+  .tabs{ display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .tab{ text-align:center; font-size:12px; padding:8px 6px; border-radius:10px; cursor:pointer; }
+  .tab.active{ background:var(--card); box-shadow:var(--shadow); }
+
+  input[type="search"], select{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid color-mix(in lab, var(--fg) 12%, transparent);
+    background:var(--bg); color:var(--fg);
+  }
+  .list li{ padding:10px 0; border-bottom:1px dashed color-mix(in lab, var(--fg) 12%, transparent); }
+  code.k{ background:color-mix(in lab, var(--fg) 12%, transparent); padding:2px 6px; border-radius:6px; font-family:ui-monospace, Menlo, Consolas, monospace; }
+  .small{ font-size:12px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="flex-between">
+      <div>
+        <h1>ICT Trainer – EFZ (CH)</h1>
+        <div class="sub">Grundlagen für den Fachabschluss – offlinefähig, iOS-freundlich</div>
+      </div>
+      <button class="btn ghost" id="themeToggle" aria-label="Darstellung umschalten">🌓</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LERNEN -->
+    <section id="view-learn">
+      <div class="card">
+        <div class="flex-between">
+          <strong>Dein Lernpfad</strong>
+          <span class="muted small" id="lpInfo">0/0 Module</span>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <span class="tag">CH-Kontext</span>
+          <span class="tag">Netzwerk</span>
+          <span class="tag">Systeme</span>
+          <span class="tag">Security</span>
+          <span class="tag">Support</span>
+        </div>
+      </div>
+      <div class="grid" id="modules"></div>
+      <div class="note small" style="margin-top:10px;">
+        Hinweis: Damit die Offline-Funktion (PWA) auf iOS funktioniert, musst du das Paket über HTTPS hosten und über Safari zum Home-Bildschirm hinzufügen.
+      </div>
+    </section>
+
+    <!-- KARTEIKARTEN -->
+    <section id="view-cards" class="hide">
+      <div class="grid">
+        <div class="kpi">
+          <div class="card"><div class="title" id="dueCount">0</div><div class="muted small">fällig</div></div>
+          <div class="card"><div class="title" id="streak">0</div><div class="muted small">Serie</div></div>
+          <div class="card"><div class="title" id="deckCount">0</div><div class="muted small">Karten</div></div>
+        </div>
+        <div class="flash" id="flashWrap" aria-live="polite">
+          <div class="card" id="flashCard" role="button" aria-label="Karte drehen">
+            <div class="face front"><div id="qText">Tippe zum Anzeigen…</div></div>
+            <div class="face back"><div id="aText">Antwort</div></div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn warn block" id="againBtn">Nochmal</button>
+          <button class="btn ok block" id="goodBtn">Wissen ✓</button>
+        </div>
+        <div class="small muted">Tippe die Karte, um Frage/Antwort zu drehen.</div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="view-quiz" class="hide">
+      <div class="card">
+        <div class="flex-between">
+          <strong>Quiz (10 Fragen)</strong>
+          <span class="muted small" id="quizProg">0/10</span>
+        </div>
+        <div id="quizBox" style="margin-top:8px;"></div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn ghost" id="restartQuiz">Neu starten</button>
+        <button class="btn" id="nextQ">Weiter</button>
+      </div>
+    </section>
+
+    <!-- GLOSSAR -->
+    <section id="view-glossary" class="hide">
+      <div class="grid">
+        <input type="search" id="gSearch" placeholder="Begriff suchen (z. B. revDSG, IPA, VLAN)…" aria-label="Glossar durchsuchen">
+        <ul class="list" id="gList"></ul>
+      </div>
+    </section>
+
+    <!-- FORTSCHRITT -->
+    <section id="view-progress" class="hide">
+      <div class="grid">
+        <div class="kpi">
+          <div class="card"><div class="title" id="pModules">0</div><div class="muted small">abgeschlossen</div></div>
+          <div class="card"><div class="title" id="pScore">0%</div><div class="muted small">Quiz-Ø</div></div>
+          <div class="card"><div class="title" id="pTime">0 Min</div><div class="muted small">Lernzeit (lokal)</div></div>
+        </div>
+        <div class="card small muted">
+          Hinweis: Fortschritt wird nur lokal im Browser gespeichert (localStorage). Keine amtliche Quelle.
+        </div>
+        <button class="btn ghost" id="resetBtn">Fortschritt zurücksetzen</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" role="tablist" aria-label="Hauptnavigation">
+    <div class="tabs">
+      <div class="tab active" data-tab="learn" role="tab" aria-selected="true">📚<div class="small">Lernen</div></div>
+      <div class="tab" data-tab="cards" role="tab">🧠<div class="small">Karten</div></div>
+      <div class="tab" data-tab="quiz" role="tab">📝<div class="small">Quiz</div></div>
+      <div class="tab" data-tab="glossary" role="tab">🔎<div class="small">Glossar</div></div>
+      <div class="tab" data-tab="progress" role="tab">📈<div class="small">Fortschritt</div></div>
+    </div>
+  </nav>
+
+<script>
+/* ---------- Inhalte für EFZ (CH) ---------- */
+const modules = [
+  {
+    id:"ch",
+    title:"Schweiz Basics (EFZ-Kontext)",
+    points:[
+      "Abschluss: ICT-Fachfrau/Fachmann EFZ – LAP mit IPA (Individuelle Praktische Arbeit).",
+      "Dokumentation: sauber, nachvollziehbar, deutschsprachig; Versionsstand notieren.",
+      "Recht & Compliance: revDSG (Grundsätze: Rechtmässigkeit, Zweckbindung, Verhältnismässigkeit, Datensicherheit).",
+      "Arbeitssicherheit & Gesundheitsschutz (ASA), Umgang mit Kundendaten (Need-to-know)."
+    ],
+    tip:"Für die IPA: <b>Ziel klar definieren → Vorgehen planen → Ergebnisse testen → sauber dokumentieren</b>."
+  },
+  {
+    id:"net",
+    title:"Netzwerk-Grundlagen",
+    points:[
+      "OSI (1–7): 1 Physik, 2 Sicherung (MAC/VLAN), 3 Netzwerk (IP/Router), 4 Transport (TCP/UDP), 7 Anwendung.",
+      "IPv4: IP, Maske/Präfix, Gateway, DNS. Tools: <code class='k'>ping</code>, <code class='k'>tracert</code>, <code class='k'>nslookup</code>.",
+      "Switch vs Router: L2 MAC/Segmente vs L3 Routing. VLAN = Trennung von Broadcast-Domänen.",
+      "WLAN: 2.4/5/6 GHz, Kanalplanung, Auth (WPA2/3-Personal/Enterprise)."
+    ],
+    tip:"Fehlerkette eingrenzen: Gerät → Switch-Port → VLAN → Gateway → DNS → Ziel."
+  },
+  {
+    id:"os",
+    title:"Systeme & Betriebssysteme",
+    points:[
+      "Benutzer/Rollen/Rechte (Least Privilege). Dienste/Prozesse, Logs/Ereignisanzeige, Updates/Patches.",
+      "Dateisysteme: NTFS (ACLs/Quota), ext4, APFS (Snapshots, Verschlüsselung).",
+      "CLI-Basics: <code class='k'>cd</code>, <code class='k'>dir/ls</code>, <code class='k'>ipconfig/ifconfig</code>, <code class='k'>tasklist/top</code>.",
+      "Virtualisierung/Container: Hyper-V/VMware, Grundbegriffe vCPU, vRAM, Snapshot."
+    ],
+    tip:"Service-Änderungen protokollieren (wer/was/wann/warum) – hilft bei der LAP."
+  },
+  {
+    id:"sec",
+    title:"Security-Grundlagen",
+    points:[
+      "CIA-Triade: Confidentiality, Integrity, Availability; + Traceability (Nachvollziehbarkeit).",
+      "Identitäten: starke Passwörter, MFA, Rollen; Phishing erkennen; Prinzip 'Need-to-know'.",
+      "Endpunktschutz: Virenschutz, Härtung, Updates; sichere Konfiguration (z. B. RDP nur über VPN).",
+      "Backup 3-2-1: 3 Kopien, 2 Medien, 1 Offsite; Test-Restore ist Pflicht."
+    ],
+    tip:"Sicherheitsmassnahmen dokumentieren (Version, Datum) → Prüfungsbonus durch Nachvollziehbarkeit."
+  },
+  {
+    id:"support",
+    title:"Support & Troubleshooting (ITIL-Light)",
+    points:[
+      "Vorgehen: Symptome sammeln → Eingrenzen → Hypothese → Test → Lösung → Dokumentation.",
+      "Ticketqualität: Ist/Soll, Schritte zur Reproduktion, Umgebung, Screens/Logs, Impact/Priorität.",
+      "ITIL-Begriffe: Incident, Service Request, Problem, Change; SLA respektieren.",
+      "Kundensprache: klar, freundlich, kurz; Übergabe an 2nd-Level mit vollständigen Infos."
+    ],
+    tip:"Nur <b>eine</b> Änderung pro Test. Ursache sonst kaum identifizierbar."
+  }
+];
+
+const cards = [
+  {q:"Was ist die IPA in der EFZ-Prüfung?", a:"Individuelle Praktische Arbeit – eigenständiges Projekt mit Dokumentation & Präsentation."},
+  {q:"Grundprinzip des revDSG, das Datenminimierung entspricht?", a:"Verhältnismässigkeit (nur notwendige Daten bearbeiten)."},
+  {q:"Wofür steht VLAN?", a:"Virtual LAN – logische Trennung auf Layer 2 (Switch)."},
+  {q:"Default-Gateway kurz erklärt?", a:"Router-Adresse, die Pakete in andere Netze weiterleitet."},
+  {q:"Sichere Passwort-Praxis?", a:"Passwort-Manager + individuelle Passwörter + MFA."},
+  {q:"3-2-1-Backup-Regel?", a:"3 Kopien, 2 unterschiedliche Medien, 1 Kopie extern/offsite."},
+  {q:"CLI: IP-Konfiguration anzeigen (Windows)?", a:"ipconfig /all"},
+  {q:"Switch vs Router in einem Satz?", a:"Switch verbindet Hosts im selben Netz (MAC), Router verbindet Netze (IP)."},
+  {q:"Was bedeutet Least Privilege?", a:"Nur die minimal nötigen Rechte vergeben."},
+  {q:"WLAN-Enterprise-Auth Beispiel?", a:"WPA2/3-Enterprise mit 802.1X/RADIUS."}
+];
+
+const quizQ = [
+  {q:"Welcher Befehl prüft die Erreichbarkeit eines Hosts?", a:"ping", choices:["ping","nslookup","arp -a","route add"], why:"Ping sendet ICMP-Echo-Requests."},
+  {q:"Was beschreibt die Netzmaske/der Präfix (/24)?", a:"Welcher Teil der IP das Netz adressiert.", choices:["Welcher Teil der IP das Netz adressiert.","Die Bandbreite der Verbindung.","Die MAC-Adresse des Geräts.","Den DNS-Server."], why:"Maske trennt Netz- und Hostanteil."},
+  {q:"Welche Aussage zu VLAN ist korrekt?", a:"Trennt Broadcast-Domänen logisch auf Switches.", choices:["Ersetzt Firewalls.","Trennt Broadcast-Domänen logisch auf Switches.","Vergibt IP-Adressen automatisch.","Betrifft nur WLAN."], why:"VLAN = Layer-2-Segmentierung."},
+  {q:"Was gehört NICHT zur CIA-Triade?", a:"Compliance", choices:["Vertraulichkeit","Integrität","Verfügbarkeit","Compliance"], why:"CIA = Confidentiality, Integrity, Availability."},
+  {q:"Welcher Speicher ist flüchtig?", a:"RAM", choices:["RAM","SSD","HDD","USB-Stick"], why:"RAM verliert Daten ohne Strom."},
+  {q:"Wozu dient ein Default-Gateway?", a:"Pakete in andere Netze weiterleiten.", choices:["Pakete in andere Netze weiterleiten.","DNS-Namen auflösen.","MAC-Adressen verwalten.","WLAN-Kanal wechseln."], why:"Router-IP als Standard-Ausgang."},
+  {q:"Sichere Praxis für Passwörter?", a:"Passwort-Manager + individuelle Passwörter.", choices:["Ein Passwort für alles.","Geburtsdatum verwenden.","Passwort-Manager + individuelle Passwörter.","Passwörter per E-Mail teilen."], why:"Einzigartig + Manager + MFA."},
+  {q:"Welche OSI-Schicht ist für Kabel/Stecker zuständig?", a:"Physikalische Schicht (Layer 1).", choices:["Transportschicht","Sitzungsschicht","Physikalische Schicht (Layer 1).","Anwendungsschicht"], why:"Layer 1 = Bits auf Medium."},
+  {q:"Wofür steht MFA?", a:"Multi-Faktor-Authentifizierung", choices:["Multi-Datei-Anhang","Multi-Faktor-Authentifizierung","Multi-Frame-Adressierung","Managed-File-Access"], why:"Zweiter Faktor erhöht Sicherheit."},
+  {q:"Gute Support-Notiz enthält…", a:"Reproduzierbare Schritte und Umgebung.", choices:["Nur Fazit.","Reproduzierbare Schritte und Umgebung.","Screenshots ohne Text.","Private Vermutungen."], why:"Nachvollziehbarkeit & Übergabe."}
+];
+
+const glossary = {
+  "IPA":"Individuelle Praktische Arbeit – Projektarbeit im Rahmen der EFZ-Prüfung.",
+  "LAP":"Lehrabschlussprüfung – Gesamtheit der Prüfungsleistungen zum EFZ.",
+  "revDSG":"Schweizer Datenschutzgesetz (revidiert) – Grundsätze & Pflichten zur Datenbearbeitung.",
+  "Need-to-know":"Zugriff nur für Personen, die die Daten für ihre Aufgabe benötigen.",
+  "SLA":"Service Level Agreement – Zielwerte für Servicequalität.",
+  "Incident":"Störung, die einen Service unterbricht oder beeinträchtigt.",
+  "VLAN":"Virtuelles LAN – logische Segmentierung auf Layer 2.",
+  "DNS":"Domain Name System – Namen ↔ IP-Adressen.",
+  "DHCP":"Dynamic Host Configuration Protocol – automatische IP-Vergabe.",
+  "NTFS":"Windows-Dateisystem mit Rechten/ACLs/Quota.",
+  "APFS":"Apple-Dateisystem (Snapshots, Verschlüsselung).",
+  "RADIUS":"Authentifizierungsserver für 802.1X (Enterprise-WLAN/VPN).",
+  "3-2-1-Backup":"Strategie: 3 Kopien, 2 Medien, 1 Offsite."
+};
+
+/* ---------- State & Helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const store = {
+  get k(){ return "ictTrainer.efz.pwa.v1"; },
+  read(){ try{ return JSON.parse(localStorage.getItem(this.k))||{} }catch{ return {} } },
+  write(data){ localStorage.setItem(this.k, JSON.stringify(data)); }
+};
+let state = Object.assign({
+  theme:null,
+  modulesDone:{},
+  quizHistory:[],
+  cards:[],
+  streak:0,
+  studyMinutes:0,
+  lastTick:Date.now()
+}, store.read());
+function save(){ store.write(state); }
+function shuffle(a){ return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]); }
+function now(){ return Date.now(); }
+
+/* ---------- Theme ---------- */
+const themeBtn = $("#themeToggle");
+function applyTheme(){
+  if(state.theme==="dark"){ document.documentElement.setAttribute("data-theme","dark"); }
+  else if(state.theme==="light"){ document.documentElement.removeAttribute("data-theme"); document.documentElement.setAttribute("data-theme","light"); }
+  else { document.documentElement.removeAttribute("data-theme"); }
+}
+themeBtn.addEventListener("click", ()=>{
+  state.theme = (state.theme==="dark")? "light" : (state.theme==="light")? null : "dark";
+  applyTheme(); save();
+});
+applyTheme();
+
+/* ---------- Tabs ---------- */
+const views = {
+  learn: $("#view-learn"),
+  cards: $("#view-cards"),
+  quiz: $("#view-quiz"),
+  glossary: $("#view-glossary"),
+  progress: $("#view-progress"),
+};
+function show(tab){
+  for(const k in views){ views[k].classList.toggle("hide", k!==tab); }
+  $$(".tab").forEach(t=> t.classList.toggle("active", t.dataset.tab===tab));
+  if(tab==="cards") renderCard();
+  if(tab==="quiz") startQuiz(true);
+  if(tab==="glossary") renderGlossary();
+  if(tab==="progress") renderProgress();
+}
+$$(".tab").forEach(t=> t.addEventListener("click", ()=> show(t.dataset.tab)));
+
+/* ---------- Lernmodule ---------- */
+const modWrap = $("#modules");
+function renderModules(){
+  modWrap.innerHTML = "";
+  modules.forEach(m=>{
+    const done = !!state.modulesDone[m.id];
+    const el = document.createElement("details");
+    el.className="module";
+    el.innerHTML = `
+      <summary>${done?"✅":"📘"} ${m.title}</summary>
+      <div class="content">
+        <ul>${m.points.map(p=>`<li>${p}</li>`).join("")}</ul>
+        <div class="note">${m.tip}</div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn ${done?'ghost':''}" data-mark="${m.id}">${done?'Als offen markieren':'Als erledigt markieren'}</button>
+        </div>
+      </div>`;
+    modWrap.appendChild(el);
+  });
+  modWrap.querySelectorAll("[data-mark]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const id = b.getAttribute("data-mark");
+      const was = !!state.modulesDone[id];
+      state.modulesDone[id] = !was;
+      save(); renderModules(); renderLPInfo();
+    });
+  });
+}
+function renderLPInfo(){
+  const total = modules.length;
+  const done = Object.values(state.modulesDone).filter(Boolean).length;
+  $("#lpInfo").textContent = `${done}/${total} Module`;
+}
+renderModules(); renderLPInfo();
+
+/* ---------- Karteikarten (leichte Wiederhol-Logik) ---------- */
+if(!state.cards || state.cards.length===0){
+  state.cards = cards.map((c,i)=>({id:i, ...c, ease:2.3, interval:0, due:now()}));
+  save();
+}
+const flash = $("#flashWrap");
+const flashCard = $("#flashCard");
+const qText = $("#qText"); const aText = $("#aText");
+let currentCard = null;
+
+function pickDueCard(){
+  const dueList = state.cards.filter(c=> c.due<=now()).sort((a,b)=>a.due-b.due);
+  if(dueList.length) return dueList[0];
+  return state.cards.slice().sort((a,b)=>a.due-b.due)[0];
+}
+function renderCard(){
+  currentCard = pickDueCard();
+  $("#deckCount").textContent = state.cards.length;
+  $("#dueCount").textContent = state.cards.filter(c=>c.due<=now()).length;
+  qText.innerHTML = currentCard.q;
+  aText.innerHTML = currentCard.a;
+  flash.classList.remove("flipped");
+}
+flashCard.addEventListener("click", ()=> flash.classList.toggle("flipped"));
+
+function schedule(card, rating){ // 0 again, 1 good
+  if(rating===0){ card.interval = 1; card.ease = Math.max(1.7, card.ease-0.2); state.streak=0; }
+  else{
+    if(card.interval===0) card.interval = 1;
+    else if(card.interval===1) card.interval = 3;
+    else card.interval = Math.round(card.interval*card.ease);
+    card.ease = Math.min(3.0, card.ease+0.05);
+    state.streak = (state.streak||0)+1;
+  }
+  const nextMs = card.interval * 60 * 1000;
+  card.due = now() + nextMs;
+  save();
+  $("#streak").textContent = state.streak;
+  renderCard();
+}
+$("#againBtn").addEventListener("click", ()=> schedule(currentCard,0));
+$("#goodBtn").addEventListener("click", ()=> schedule(currentCard,1));
+
+/* ---------- Quiz ---------- */
+let quizOrder=[], qi=0, score=0;
+function startQuiz(fresh){
+  if(fresh){ quizOrder = shuffle(quizQ.slice()); qi=0; score=0; }
+  $("#quizProg").textContent = `${qi}/${Math.min(10,quizOrder.length)}`;
+  renderQuizQ();
+}
+function renderQuizQ(){
+  const q = quizOrder[qi % quizOrder.length];
+  const opts = shuffle([q.a, ...q.choices.filter(c=>c!==q.a)].slice(0,4));
+  $("#quizBox").innerHTML = `
+    <div class="title">${q.q}</div>
+    <div class="grid" style="margin-top:8px;">
+      ${opts.map(o=>`<button class="btn ghost opt" data-v="${encodeURIComponent(o)}">${o}</button>`).join("")}
+    </div>
+    <div class="muted small" style="margin-top:8px;">${qi>=quizOrder.length-1?'Letzte Frage':'Wähle die beste Antwort.'}</div>
+  `;
+  $$(".opt").forEach(b=>b.addEventListener("click", ()=>{
+    const pick = decodeURIComponent(b.dataset.v);
+    const correct = (pick===q.a);
+    if(correct){ b.classList.remove("ghost"); b.classList.add("ok"); score++; }
+    else{ b.classList.remove("ghost"); b.classList.add("warn"); }
+    $$(".opt").forEach(x=>x.disabled=true);
+    const exp = document.createElement("div");
+    exp.className="small"; exp.style.marginTop="8px";
+    exp.innerHTML = (correct?"✅ Richtig. ":"❌ Falsch. ") + `<span class="muted">${q.why}</span>`;
+    $("#quizBox").appendChild(exp);
+  }));
+}
+$("#nextQ").addEventListener("click", ()=>{
+  qi++; $("#quizProg").textContent = `${Math.min(qi,10)}/10`;
+  if(qi>=10){
+    const pct = Math.round((score/10)*100);
+    state.quizHistory.push({score:pct, date:now()}); save();
+    $("#quizBox").innerHTML = `
+      <div class="title">Ergebnis: ${pct}%</div>
+      <div class="muted">Weiter so! Wiederhole Schwachstellen mit den Karten.</div>
+    `;
+    qi=0; score=0;
+  }else renderQuizQ();
+});
+$("#restartQuiz").addEventListener("click", ()=> startQuiz(true));
+
+/* ---------- Glossar ---------- */
+function renderGlossary(q=""){
+  const ul = $("#gList"); ul.innerHTML="";
+  const entries = Object.entries(glossary)
+    .filter(([k,v])=> (k+v).toLowerCase().includes(q.toLowerCase()))
+    .sort((a,b)=> a[0].localeCompare(b[0],"de"));
+  if(entries.length===0){ ul.innerHTML = `<li class="muted">Nichts gefunden.</li>`; return; }
+  entries.forEach(([k,v])=>{
+    const li=document.createElement("li");
+    li.innerHTML=`<strong>${k}</strong><div class="small">${v}</div>`;
+    ul.appendChild(li);
+  });
+}
+$("#gSearch").addEventListener("input", (e)=> renderGlossary(e.target.value));
+
+/* ---------- Fortschritt ---------- */
+function avgScore(){
+  if(!state.quizHistory.length) return 0;
+  return Math.round(state.quizHistory.map(x=>x.score).reduce((a,b)=>a+b,0)/state.quizHistory.length);
+}
+function renderProgress(){
+  $("#pModules").textContent = Object.values(state.modulesDone).filter(Boolean).length;
+  $("#pScore").textContent = `${avgScore()}%`;
+  const mins = Math.round((state.studyMinutes||0));
+  $("#pTime").textContent = `${mins} Min`;
+}
+$("#resetBtn").addEventListener("click", ()=>{
+  if(confirm("Wirklich alles lokal löschen?")){ localStorage.removeItem(store.k); location.reload(); }
+});
+
+/* ---------- Lernzeit (simpler Ticker) ---------- */
+setInterval(()=>{
+  const delta = (now()-state.lastTick)/(1000*60);
+  if(delta>0 && delta<1) state.studyMinutes += delta;
+  state.lastTick = now(); save();
+  if(!views.progress.classList.contains("hide")) renderProgress();
+}, 15000);
+
+/* ---------- Service Worker registrieren ---------- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+
+/* ---------- Init ---------- */
+show("learn");
+</script>
+</body>
+</html>
